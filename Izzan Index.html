@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nama Anda | Portfolio Template</title>
+
+    
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;800&family=Outfit:wght@400;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
+
+
+    <style>
+
+        :root {
+
+            --neon-blue: #00d2ff;
+
+            --dark-bg: #010409;
+
+        }
+
+
+
+        body {
+
+            font-family: 'Space Grotesk', sans-serif;
+
+            background-color: var(--dark-bg);
+
+            color: #e6edf3;
+
+            overflow-x: hidden;
+
+        }
+
+
+
+        #matrix-canvas {
+
+            position: fixed;
+
+            top: 0; left: 0;
+
+            z-index: -1;
+
+            opacity: 0.15;
+
+        }
+
+
+
+   
+
+        .levitate-card {
+
+            position: relative;
+
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+
+            background: rgba(13, 17, 23, 0.8);
+
+            border-radius: 28px;
+
+            z-index: 1;
+
+        }
+
+
+
+        .animated-border-wrap {
+
+            position: relative;
+
+            padding: 3px;
+
+            border-radius: 30px;
+
+            overflow: hidden;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            transition: all 0.6s ease;
+
+        }
+
+
+
+        .animated-border-wrap::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -50%; left: -50%;
+
+            width: 200%; height: 200%;
+
+            background: conic-gradient(transparent, transparent, var(--neon-blue), transparent);
+
+            animation: rotate-border 4s linear infinite;
+
+            opacity: 0;
+
+            transition: 0.5s;
+
+        }
+
+
+
+     
+
+        .animated-border-wrap:hover {
+
+            transform: translateY(-30px) scale(1.02);
+
+            box-shadow: 0 40px 80px rgba(0, 210, 255, 0.2);
+
+        }
+
+
+
+        .animated-border-wrap:hover::before {
+
+            opacity: 1;
+
+        }
+
+
+
+        @keyframes rotate-border {
+
+            100% { transform: rotate(360deg); }
+
+        }
+
+
+
+        .name-main {
+
+            font-family: 'Outfit', sans-serif;
+
+            font-size: clamp(3rem, 10vw, 8rem);
+
+            line-height: 0.85;
+
+            font-weight: 900;
+
+            background: linear-gradient(to bottom, #fff, var(--neon-blue));
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            text-transform: uppercase;
+
+        }
+
+
+
+        .btn-cyber {
+
+            border: 2px solid var(--neon-blue);
+
+            color: var(--neon-blue);
+
+            padding: 12px 30px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+
+            transition: 0.4s;
+
+            border-radius: 12px;
+
+            display: inline-block;
+
+        }
+
+
+
+        .btn-cyber:hover {
+
+            background: var(--neon-blue);
+
+            color: black;
+
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.5);
+
+        }
+
+
+
+        .nav-glass {
+
+            background: rgba(1, 4, 9, 0.8);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <canvas id="matrix-canvas"></canvas>
+
+
+
+    <nav class="fixed w-full z-50 px-8 py-5 flex justify-between items-center nav-glass">
+
+        <div class="text-xl font-black italic tracking-tighter uppercase">LOGO<span class="text-cyan-400">.ID</span></div>
+
+        <div class="flex gap-6 text-[10px] font-bold uppercase tracking-widest">
+
+            <span>Menu 1</span>
+
+            <span>Menu 2</span>
+
+        </div>
+
+    </nav>
+
+
+
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20">
+
+        <div data-aos="fade-up" data-aos-duration="1000">
+
+            <p class="text-cyan-400 font-bold tracking-[0.5em] mb-4 uppercase text-[10px]">Tulis Slogan atau Nama Instansi Disini</p>
+
+            <h1 class="name-main mb-2">NAMA DEPAN</h1>
+
+            <h1 class="name-main">NAMA BELAKANG</h1>
+
+            <p class="mt-8 text-slate-400 max-w-md mx-auto text-sm leading-relaxed italic">
+
+                "Berikan deskripsi singkat tentang diri Anda atau profesi Anda di bagian ini agar pengunjung tertarik."
+
+            </p>
+
+            <div class="mt-10">
+
+                <a href="#projects" class="btn-cyber">Klik Tombol Ini</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="projects" class="py-32 px-6">
+
+        <div class="max-w-7xl mx-auto">
+
+            <h2 class="text-xs font-black text-cyan-500 tracking-[1em] uppercase mb-20 text-center">Judul Koleksi Kartu</h2>
+
+
+
+            <div class="grid lg:grid-cols-3 gap-10">
+
+                
+
+                <div class="animated-border-wrap" data-tilt>
+
+                    <div class="levitate-card p-10 h-full">
+
+                        <div class="text-cyan-400 mb-6 font-mono text-[10px] uppercase tracking-widest">// Kategori 01</div>
+
+                        <h3 class="text-2xl font-bold mb-4">Judul Kartu 1</h3>
+
+                        <p class="text-slate-500 text-sm mb-10 leading-relaxed">Jelaskan isi project atau karya Anda secara singkat dan jelas di kolom deskripsi ini.</p>
+
+                        <span class="text-white text-[10px] font-bold tracking-widest bg-white/10 px-4 py-2 rounded-full border border-white/20">Label Status</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="animated-border-wrap" data-tilt>
+
+                    <div class="levitate-card p-10 h-full">
+
+                        <div class="text-cyan-400 mb-6 font-mono text-[10px] uppercase tracking-widest">// Kategori 02</div>
+
+                        <h3 class="text-2xl font-bold mb-4">Judul Kartu 2</h3>
+
+                        <p class="text-slate-500 text-sm mb-10 leading-relaxed">Gunakan bagian ini untuk memamerkan fitur atau keunggulan dari apa yang Anda buat.</p>
+
+                        <span class="text-white text-[10px] font-bold tracking-widest bg-white/10 px-4 py-2 rounded-full border border-white/20">Label Status</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="animated-border-wrap" data-tilt>
+
+                    <div class="levitate-card p-10 h-full">
+
+                        <div class="text-cyan-400 mb-6 font-mono text-[10px] uppercase tracking-widest">// Kategori 03</div>
+
+                        <h3 class="text-2xl font-bold mb-4">Judul Kartu 3</h3>
+
+                        <p class="text-slate-500 text-sm mb-10 leading-relaxed">Tambahkan keterangan tambahan yang membuat audiens ingin mencoba atau melihat lebih lanjut.</p>
+
+                        <span class="text-white text-[10px] font-bold tracking-widest bg-white/10 px-4 py-2 rounded-full border border-white/20">Label Status</span>
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <footer class="py-20 text-center border-t border-white/5">
+
+        <p class="text-[9px] tracking-[1.5em] uppercase font-bold text-slate-500">Copyright © 2026 • Nama Anda Disini</p>
+
+    </footer>
+
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+
+        AOS.init();
+
+
+
+     
+
+        const canvas = document.getElementById('matrix-canvas');
+
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+
+        canvas.height = window.innerHeight;
+
+        const letters = "01";
+
+        const fontSize = 16;
+
+        const columns = canvas.width / fontSize;
+
+        const drops = Array(Math.floor(columns)).fill(1);
+
+
+
+        function draw() {
+
+            ctx.fillStyle = "rgba(1, 4, 9, 0.05)";
+
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#00d2ff";
+
+            ctx.font = fontSize + "px Space Grotesk";
+
+            for (let i = 0; i < drops.length; i++) {
+
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+
+                drops[i]++;
+
+            }
+
+        }
+
+        setInterval(draw, 33);
+
+
+
+     
+
+        window.addEventListener('resize', () => {
+
+            canvas.width = window.innerWidth;
+
+            canvas.height = window.innerHeight;
+
+        });
+
+
+
+      
+
+        VanillaTilt.init(document.querySelectorAll(".animated-border-wrap"), {
+
+            max: 10,
+
+            speed: 400,
+
+            glare: true,
+
+            "max-glare": 0.3,
+
+        });
+
+    </script>
+
+</body>
+
+</html>
